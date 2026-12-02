@@ -1,0 +1,15 @@
+services:
+  proxce:
+    build: .
+    image: proxce
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    command: ["-v"]
+    # To serve the proxy over TLS, point these at the host's certificate
+    # files and mount them read-only:
+    # environment:
+    #   PROXCE_TLS_CERT: /certs/fullchain.pem
+    #   PROXCE_TLS_KEY: /certs/privkey.pem
+    # volumes:
+    #   - /etc/letsencrypt/live/proxy.example.com:/certs:ro
