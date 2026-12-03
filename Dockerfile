@@ -21,8 +21,8 @@ USER proxce
 #                                    (renewed files are picked up live)
 #   PROXCE_AUTH                      user:pass clients must send (default none)
 #   PROXCE_PORT                      listening port (default 8080)
-ENV PROXCE_HOST=0.0.0.0 \
-    PROXCE_PORT=8080
+# On CagsCalcLabs hosting nothing needs setting: CCL_HTTP_PORT, CCL_TLS_CERT
+# and CCL_TLS_KEY from the platform are used when the PROXCE_ ones are unset.
 
 EXPOSE 8080
 

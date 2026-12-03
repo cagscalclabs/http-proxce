@@ -2,6 +2,8 @@
 
 Every option can also come from the environment (PROXCE_HOST, PROXCE_PORT,
 PROXCE_TLS_CERT, PROXCE_TLS_KEY, PROXCE_AUTH); a command-line option wins.
+On CagsCalcLabs hosting, the platform's CCL_HTTP_PORT, CCL_TLS_CERT and
+CCL_TLS_KEY are used when the PROXCE_ ones aren't set.
 """
 
 import argparse
@@ -15,7 +17,12 @@ from .server import Config, TLSFiles, serve
 def main():
     ap = argparse.ArgumentParser(prog="proxce",
                                  description="HTTP proxy that simplifies pages for browse")
-    env = os.environ.get
+    def env(name, default=None):
+        """PROXCE_<name>, else the hosting platform's CCL_ equivalent."""
+        platform = {"PROXCE_PORT": "CCL_HTTP_PORT", "PROXCE_TLS_CERT": "CCL_TLS_CERT",
+                    "PROXCE_TLS_KEY": "CCL_TLS_KEY"}.get(name)
+        return os.environ.get(name) or (platform and os.environ.get(platform)) or default
+
     ap.add_argument("--host", default=env("PROXCE_HOST", "0.0.0.0"),
                     help="address to listen on (default all)")
     ap.add_argument("--port", type=int, default=int(env("PROXCE_PORT", "8080")),

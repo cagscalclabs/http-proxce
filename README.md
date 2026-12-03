@@ -96,6 +96,16 @@ python3 -m venv .venv
 .venv/bin/python -m proxce --port 8080 -v
 ```
 
+### On CagsCalcLabs hosting
+
+Deploy the Dockerfile and enable the app's TLS certificate. Nothing else is
+needed: the platform sets `CCL_HTTP_PORT`, `CCL_TLS_CERT`
+(`/app/tls/fullchain.crt`, leaf and intermediate) and `CCL_TLS_KEY` in the
+container, and proxce uses them whenever the `PROXCE_` variables aren't
+set. To spell the mapping out instead, paste
+[`deploy/ccl.env`](deploy/ccl.env) into the app's Environment settings.
+`docker-compose.yml` is only for running proxce yourself.
+
 Every option can also be set in the environment; an option on the command
 line wins.
 

@@ -2,14 +2,15 @@ services:
   proxce:
     build: .
     image: proxce
-    ports:
-      - "8080:8080"
     restart: unless-stopped
+    # For running proxce yourself; CagsCalcLabs hosting deploys the
+    # Dockerfile directly (see deploy/ccl.env). Set CCL_HTTP_PORT,
+    # CCL_TLS_CERT and CCL_TLS_KEY to try TLS locally; without them it
+    # listens on plain HTTP port 8080.
+    ports:
+      - "${CCL_HTTP_PORT:-8080}:${CCL_HTTP_PORT:-8080}"
+    environment:
+      PROXCE_PORT: "${CCL_HTTP_PORT:-8080}"
+      PROXCE_TLS_CERT: "${CCL_TLS_CERT:-}"
+      PROXCE_TLS_KEY: "${CCL_TLS_KEY:-}"
     command: ["-v"]
-    # To serve the proxy over TLS, point these at the host's certificate
-    # files and mount them read-only:
-    # environment:
-    #   PROXCE_TLS_CERT: /certs/fullchain.pem
-    #   PROXCE_TLS_KEY: /certs/privkey.pem
-    # volumes:
-    #   - /etc/letsencrypt/live/proxy.example.com:/certs:ro
